@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: rubiks-cube-webgpu
+    runtime: static
+    buildCommand: echo "No build required"
+    staticPublishPath: ./public
