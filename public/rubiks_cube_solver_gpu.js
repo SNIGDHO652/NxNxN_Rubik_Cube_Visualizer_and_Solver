@@ -685,7 +685,6 @@ if(typeof module!=='undefined'&&module.exports) module.exports=LayerCube;
 
 /* Drop-in replacement for the original application JavaScript.
  * Requires the original HTML #cube-container and THREE global.
- * The original UI, appearance, controls, and 1250 ms playback are retained.
  */
 if (typeof document !== 'undefined') {
 const container = document.getElementById('cube-container');
@@ -719,18 +718,26 @@ sliderLabel.style.left = '10px';
 sliderLabel.style.color = 'white';
 document.body.appendChild(sliderLabel);
 
+const actions = document.createElement('div');
+actions.style.position = 'absolute';
+actions.style.top = '70px';
+actions.style.left = '10px';
+actions.style.display = 'flex';
+actions.style.gap = '8px';
+document.body.appendChild(actions);
+
 const solveButton = document.createElement('button');
 solveButton.textContent = 'Solve';
-solveButton.style.position = 'absolute';
-solveButton.style.top = '70px';
-solveButton.style.left = '10px';
 solveButton.style.padding = '10px';
 solveButton.style.backgroundColor = '#ff5722';
 solveButton.style.color = 'white';
 solveButton.style.border = 'none';
 solveButton.style.borderRadius = '5px';
 solveButton.style.cursor = 'pointer';
-document.body.appendChild(solveButton);
+const resetButton = solveButton.cloneNode(false);
+resetButton.textContent = 'Reset';
+actions.append(solveButton, resetButton);
+resetButton.addEventListener('click', generateCube);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -926,7 +933,7 @@ function visualizeSolutionSteps(steps) {
         if(stepIndex===steps.length) {
             playing=false;timer=null;
             if(!isSolved(cubeState)) console.error('Playback ended in an unsolved state');
-        } else timer=setTimeout(applyNextStep,1250);
+        } else timer=setTimeout(applyNextStep,1000);
     }
     applyNextStep();
 }
